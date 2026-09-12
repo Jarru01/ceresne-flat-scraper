@@ -14,9 +14,12 @@ an optional Streamlit viewer for the results.
 ├── validation_summary.md            # data-quality checks per run
 ├── snapshots/<date>_raw.json        # raw API responses (auditability)
 ├── tests/test_scraper.py            # unit tests for parsing
-└── bonus/
+└── viewer/
     └── app.py                       # optional Streamlit viewer
 ```
+
+`listings.csv` is a committed point-in-time snapshot; every run regenerates it
+from the live API.
 
 ## How it works
 
@@ -55,7 +58,7 @@ python -m pytest tests -q           # run the unit tests
 ### View the results
 
 ```
-streamlit run bonus/app.py
+streamlit run viewer/app.py
 ```
 
 ## Features
